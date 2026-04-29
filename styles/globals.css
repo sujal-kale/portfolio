@@ -1,0 +1,81 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-900 text-slate-200;
+    font-family: 'DM Sans', sans-serif;
+
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(45, 212, 191, 0.07), transparent);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+  }
+
+  ::selection {
+    @apply bg-teal-400 text-slate-900;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply relative text-slate-400 hover:text-teal-400 transition-colors duration-200 text-sm font-medium tracking-wide;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-px bg-teal-400 transition-all duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .nav-link.active {
+    @apply text-teal-400;
+  }
+
+  .section-label {
+    @apply text-teal-400 text-xs font-semibold tracking-[0.2em] uppercase mb-3;
+  }
+
+  .card {
+    @apply bg-slate-800 border border-white/5 rounded-xl p-6 hover:border-teal-400/20 transition-all duration-300 hover:shadow-lg hover:shadow-teal-400/5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-teal-400 text-slate-900 font-semibold px-5 py-2.5 rounded-lg hover:bg-teal-500 transition-colors duration-200 text-sm;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-teal-400/40 text-teal-400 font-medium px-5 py-2.5 rounded-lg hover:bg-teal-400/10 transition-colors duration-200 text-sm;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #020617; /* slate-950-ish */
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b; /* slate-800 */
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2dd4bf;
+}

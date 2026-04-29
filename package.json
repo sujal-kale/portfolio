@@ -6,6 +6,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.2.4",
     "date-fns": "^4.1.0",
     "gray-matter": "^4.0.3",
     "next": "latest",
@@ -16,5 +17,10 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.12",
+    "tailwindcss": "^4.2.4"
   }
 }

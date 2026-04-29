@@ -20,19 +20,42 @@ export async function getStaticPaths() {
   };
 }
 
+// export default function Post({ postData }) {
+//   return (
+//     <Layout>
+//       <Head>
+//         <title>{postData.title}</title>
+//       </Head>
+//       <article>
+//         <h1 className={utilStyles.headingXl}>{postData.title}</h1>
+//         <div className={utilStyles.lightText}>
+//           <Date dateString={postData.date} />
+//         </div>
+//         <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
+//       </article>
+//     </Layout>
+//   );
+// }
+
 export default function Post({ postData }) {
   return (
     <Layout>
       <Head>
         <title>{postData.title}</title>
       </Head>
-      <article>
-        <h1 className={utilStyles.headingXl}>{postData.title}</h1>
-        <div className={utilStyles.lightText}>
-          <Date dateString={postData.date} />
-        </div>
-        <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
-      </article>
+
+      <div className="max-w-3xl mx-auto px-6 py-20 md:py-28">
+        <article>
+          <h1 className={utilStyles.headingXl}>{postData.title}</h1>
+
+          <div className={utilStyles.lightText}>
+            <Date dateString={postData.date} />
+          </div>
+
+          <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
+        </article>
+      </div>
+
     </Layout>
   );
 }
